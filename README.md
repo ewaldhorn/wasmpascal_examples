@@ -291,6 +291,7 @@ With that in mind, I wanted to recreate some of the things I remember from back 
 | Demo | Description |
 |---|---|
 | [Colour Canvas](demoscene/colour_canvas/) | Just a simple colour canvas, nothing to see here... |
+| [Star Field](demoscene/starfield) | Demoscene-style starfield animation | 
 
 ## Blog Posts
 
