@@ -34,6 +34,7 @@ For instance, this project, apart from the primary domain, is also hosted on Git
 - [Learn Pascal Tutorial](#learn-pascal-tutorial)
 - [Examples](#examples)
 - [Games](#games)
+- [DemoScene](#demoscene)
 - [Blog Posts](#blog-posts)
 
 ---
@@ -280,6 +281,16 @@ python3 -m http.server 8931
 ```
 
 Keep the three files together (the page fetches the `.wasm` from its own folder), and serve over HTTP(S) rather than `file://` — browsers refuse to load `.wasm` binaries from the filesystem. Any basic static host will do. Each game's README documents the IDE build process, the host import surface it requires, and its save format.
+
+## DemoScene
+
+Back in the late 1980's and through the 1990's, the DemoScene was pretty big. People wrote insanely impressive demos and technical masterpieces that showed of their programming skills. Many of the graphic effects seen back then were super hard to achieve and you needed a thorough understanding of how the machine worked, how memory worked and what tricks existed as shortcuts. For example, writing directly to the video buffer bypassed the OS and enabled really high framerates. 
+
+With that in mind, I wanted to recreate some of the things I remember from back then for nostalgic reasons. I'm sure there are a few other old peeps around who still remember those days of mixing Pascal with inline assembler to get it to go faster faster faster!
+
+| Demo | Description |
+|---|---|
+| [Colour Canvas](demoscene/colour_canvas/) | Just a simple colour canvas, nothing to see here... |
 
 ## Blog Posts
 
