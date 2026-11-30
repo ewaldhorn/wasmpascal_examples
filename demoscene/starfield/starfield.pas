@@ -1,4 +1,4 @@
-library colour_canvas;
+library starfield;
 
 uses WEB;
 
