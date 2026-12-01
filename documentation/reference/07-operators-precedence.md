@@ -7,6 +7,6 @@
 - `+` `-` `or` `xor`
 - `=` `<>` `<` `>` `<=` `>=` `in`
 
-Unsigned `div`/`mod` need *both* operands unsigned — a `Cardinal mod <literal>` promotes to signed and can go negative. Use a power-of-two mask (`seed and (RANGE-1)`) instead.
+Unsigned `div` and `mod` stay unsigned whenever either operand is `Cardinal` or `QWord` (including with literals). Relational comparisons (`<`, `<=`, `>`, `>=`) are unsigned when both operands are `Cardinal` (e.g. `c > Cardinal(1)`) or when either operand is `QWord`.
 
 Set operators (both operands `set of`): `+` union, `-` difference, `*` intersection; `=` `<>` equality; `<=` `>=` subset/superset; `x in s` membership.
