@@ -293,6 +293,7 @@ With that in mind, I wanted to recreate some of the things I remember from back 
 | [Colour Canvas](demoscene/colour_canvas/) | Just a simple colour canvas, nothing to see here... |
 | [Star Field](demoscene/starfield) | Demoscene-style starfield animation | 
 | [Copper Bars](demoscene/copperbars) | Old school copper bars animation |
+| [Wave Pulse](demoscene/wave_pulse) | The whole kitchen sink, with noise! |
 
 ## Blog Posts
 
