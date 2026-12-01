@@ -1,0 +1,24 @@
+<html>
+    <head>
+        <title>Pascal Wave Audio Demo</title>
+        <style>
+            #stage div {
+                margin: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="stage"></div>
+        <script>
+            window.__WP_STANDALONE__ = {
+                wasm: "wave_pulse.wasm",
+                name: "wave_pulse",
+                screenCols: 0,
+                screenRows: 0,
+            };
+        </script>
+        <script src="pascaldom.js"></script>
+        <script src="runtime-core.js"></script>
+        <script src="runtime-pascaldom.js"></script>
+    </body>
+</html>

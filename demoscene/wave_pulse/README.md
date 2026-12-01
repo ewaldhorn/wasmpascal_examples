@@ -38,6 +38,10 @@ The demo is split into Pascal units:
 ./build.sh
 ```
 
+Once you've compiled it, there should be a directory called `dist` that contains the wasm binary and supporting html and js files to be able to run it. The `web` dir contains a minimal HTML file to host the wasm app. Serve that folder using your favourite http server and you should see this:
+
+![Local Run](local_run.png)
+
 ## Controls
 
 * **Click canvas**, **Start Sound**, or press `Space` or `M`: Enable or mute live Web Audio synthesis, web audio is not available until user interaction.
