@@ -1,6 +1,8 @@
 // font.pas — Classic 8x8 bitmap font for uppercase text, digits some symbols.
 //
 // You'll see this used quite often in my projects, hence it being a standalone file.
+//
+// At some stage I need to work on some kind of an includes/package system, to stop duplicating files.
 unit font;
 
 interface

@@ -1,10 +1,3 @@
-// hud.pas — Camera Night Vision: the on-screen overlay, drawn in Pascal
-// straight into the framebuffer. No DOM, no canvas text, no CSS filters.
-//
-// Everything here runs after the night-vision pass, so the overlay is blended
-// over the finished frame and shares its palette. When the camera is not up
-// yet (permission prompt, no device, blocked), DrawNoSignal takes over the
-// whole framebuffer instead.
 unit hud;
 
 interface
@@ -27,10 +20,6 @@ implementation
 
 var
   hudCol: Integer;
-
-// ---------------------------------------------------------------------------
-// Low-level buffer helpers
-// ---------------------------------------------------------------------------
 
 // Alpha-blend one pixel: alpha 0 = frame only, 255 = solid overlay.
 procedure BlendPixel(x, y, col: Integer; alpha: Integer);
@@ -77,16 +66,6 @@ begin
       BlendPixel(ix, iy, col, alpha);
 end;
 
-// ---------------------------------------------------------------------------
-// Text: the 8x8 font from font.pas, integer scaled
-// ---------------------------------------------------------------------------
-//
-// These helpers take open `string` parameters on purpose. A fixed-length
-// String[N] parameter is a copy of its declared size, so passing a shorter
-// fixed-length variable into it makes the compiler copy past the source, which
-// can trap the module (seen as a wasm "memory access out of bounds" on the
-// first frame). Open strings copy what the argument actually holds.
-
 procedure DrawText(x, y: Integer; s: string; scale, col, alpha: Integer);
 var
   i, gx, gy, px, py, gIdx: Integer;
@@ -127,10 +106,6 @@ procedure DrawTextCenter(y: Integer; s: string; scale, col, alpha: Integer);
 begin
   DrawText((WIDTH - TextWidth(s, scale)) div 2, y, s, scale, col, alpha);
 end;
-
-// ---------------------------------------------------------------------------
-// Overlay furniture
-// ---------------------------------------------------------------------------
 
 // Four L-brackets, like a viewfinder frame.
 procedure DrawFrameBrackets;
@@ -189,10 +164,6 @@ begin
     HudTint := PackRGBA(140, 255, 170);
 end;
 
-// ---------------------------------------------------------------------------
-// Public drawing entry points
-// ---------------------------------------------------------------------------
-
 procedure DrawHUD(animTime: Double; fps: Integer);
 var
   num: String[16];
@@ -228,8 +199,6 @@ var
   msg: String[32];
   tint: Integer;
 begin
-  // Static snow over a dim green background; the seed changes each frame so
-  // it actually crawls rather than sitting still.
   seed := Trunc(animTime * 997.0) + 1337;
   tint := PackRGBA(80, 255, 130);
   i := 0;

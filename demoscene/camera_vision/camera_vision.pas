@@ -3,19 +3,8 @@ program camera_vision;
 
 // Camera Night Vision: a Pascal image-processing demo.
 //
-// The shape is the same as every other demo in this folder — a pixel buffer on
-// a canvas — with one new input: the camera. The pascaldom runtime owns the
-// stream and copies one RGBA frame per tick into srcPixels; from there
-// everything is Pascal. nightvision.pas turns luma into a phosphor image (gain,
-// bloom, grain, scanlines, vignette, palettes) and hud.pas draws the viewfinder
-// overlay.
-//
-// This root is bootstrap, the control deck, keyboard shortcuts and the frame
-// loop.
-//
-// The camera imports are declared by hand because the compiler's `WEB` unit
-// does not wrap them yet: the runtime provides dom_camera_start /
-// dom_camera_status / dom_camera_grab and this file names them directly.
+// Bit different to the others, here we interface with the camera and use that as input for
+// our visual effects.
 
 uses
   WEB,
@@ -67,10 +56,6 @@ var
   fpsSmooth: Double;
   camState: Integer;
   lastCamState: Integer;
-
-// ---------------------------------------------------------------------------
-// Control deck
-// ---------------------------------------------------------------------------
 
 procedure InjectStyles;
 begin
@@ -148,10 +133,6 @@ begin
   web.SetInnerText(badgeH, txt);
   web.SetClassName(badgeH, cls);
 end;
-
-// ---------------------------------------------------------------------------
-// Actions (shared by buttons and keys)
-// ---------------------------------------------------------------------------
 
 procedure SelectPalette(idx: Integer);
 begin
@@ -252,10 +233,6 @@ begin
   dom_camera_start;
 end;
 
-// ---------------------------------------------------------------------------
-// Keyboard
-// ---------------------------------------------------------------------------
-
 function EventFlagIsTrue(ev: Integer; keyName: string): Boolean;
 begin
   EventFlagIsTrue := web.GetPropertyStr(ev, keyName) = 'true';
@@ -342,10 +319,6 @@ begin
   end;
 end;
 
-// ---------------------------------------------------------------------------
-// UI construction
-// ---------------------------------------------------------------------------
-
 procedure BuildUI;
 var
   headH, titleH, hintH: Integer;
@@ -420,10 +393,6 @@ begin
   UpdateBadge;
 end;
 
-// ---------------------------------------------------------------------------
-// Frame loop
-// ---------------------------------------------------------------------------
-
 procedure HandleTick(id: Integer);
 var
   nowMs, dt: Double;
@@ -445,19 +414,6 @@ begin
 
   if camState = 1 then
   begin
-    // A failed grab is NOT a lost camera. dom_camera_grab returns 0 whenever
-    // there is no new frame yet (the decoder is catching up, the tab just
-    // regained focus), and the stream is still live. Treating that as "camera
-    // unavailable" would show the no-signal page and tell the user to allow
-    // access that is already granted, so hold the previous frame instead and
-    // let the camera status decide when to surrender the screen.
-    //
-    // The pipeline only re-runs on a new frame. That is not just about the
-    // grain crawling over a frozen image: the HUD is alpha-blended INTO
-    // outPixels, so drawing it again on an unchanged buffer would composite
-    // the same overlay repeatedly and saturate it to a solid block. Both the
-    // effects and the overlay wait for a frame, which is what "hold the last
-    // frame" has to mean.
     if got = 1 then
     begin
       ApplyNightVision;

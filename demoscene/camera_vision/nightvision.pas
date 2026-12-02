@@ -1,11 +1,3 @@
-// nightvision.pas — Camera Night Vision: the whole pixel pipeline.
-//
-// The runtime's dom_camera_grab does exactly one thing per frame: it drops
-// RGBA bytes into srcPixels. Everything after that is Pascal — luminance,
-// gain, a cheap bloom, phosphor palettes, grain, scanlines and the vignette.
-//
-// Two full framebuffers, because the effects read neighbours: srcPixels is
-// what the camera wrote, outPixels is what gets rendered.
 unit nightvision;
 
 interface
@@ -44,7 +36,7 @@ var
   vignetteOn: Boolean;
   scanlinesOn: Boolean;
 
-  fxSeed: Integer;          // carried between frames so the grain animates
+  fxSeed: Integer;
 
 function PackRGBA(r, g, b: Byte): Integer;
 function ClampInt(v, lo, hi: Integer): Integer;
@@ -84,13 +76,6 @@ begin
     PaletteLabel := 'GREEN';
 end;
 
-// ---------------------------------------------------------------------------
-// Palette ramps
-// ---------------------------------------------------------------------------
-
-// Green phosphor: a squared response crushes the shadows the way a real
-// intensifier tube does, with a little blue in the highlights so it reads
-// as green-white rather than pure green.
 procedure BuildGreenPalette;
 var
   i, l, r, g, b: Integer;
@@ -105,8 +90,6 @@ begin
   end;
 end;
 
-// White-hot thermal: purple-black shadows, red midtones, yellow highlights,
-// near-white peaks. Piecewise so the ramp keeps its punch.
 procedure BuildThermalPalette;
 var
   i, t, r, g, b: Integer;
@@ -145,7 +128,6 @@ begin
   end;
 end;
 
-// Amber monochrome: old-school CRT terminal look.
 procedure BuildAmberPalette;
 var
   i, l, r, g, b: Integer;
@@ -160,9 +142,6 @@ begin
   end;
 end;
 
-// Goggle optics: bright centre, hard falloff at the edges. The exponent is
-// gentle in the middle and steep at the rim, so it looks like a tube rather
-// than a flat ND filter.
 procedure BuildVignette;
 var
   x, y: Integer;
@@ -211,12 +190,6 @@ begin
   SourceLuma := (77 * r + 150 * g + 29 * b) shr 8;
 end;
 
-// ---------------------------------------------------------------------------
-// The frame pass
-// ---------------------------------------------------------------------------
-// Order matters: luma -> gain -> bloom -> grain -> scanlines -> vignette ->
-// palette. Grain and vignette are applied to luminance, not RGB, so the
-// phosphor tint stays in the palette where it belongs.
 procedure ApplyNightVision;
 var
   x, y, i, rowStart, sx, inten, glow, lx1, lx2, n, v, base: Integer;
@@ -228,17 +201,11 @@ begin
     rowStart := y * WIDTH;
     for x := 0 to WIDTH - 1 do
     begin
-      // The camera hands the frame over exactly as it sees it; mirroring is a
-      // display decision, so it is made here. Reading the row backwards costs
-      // nothing, and it keeps the runtime free of presentation choices.
       sx := WIDTH - 1 - x;
 
       inten := SourceLuma(rowStart + sx);
       inten := (inten * gainPct) div 100;
 
-      // Cheap bloom: on bright pixels, pull in the luma two pixels either
-      // side. No extra buffer, no blur kernel, just enough halo to sell the
-      // tube glow.
       if bloomOn and (inten > 148) then
       begin
         lx1 := sx - 2;
