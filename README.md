@@ -294,6 +294,7 @@ With that in mind, I wanted to recreate some of the things I remember from back 
 | [Star Field](demoscene/starfield) | Demoscene-style starfield animation | 
 | [Copper Bars](demoscene/copperbars) | Old school copper bars animation |
 | [Wave Pulse](demoscene/wave_pulse) | The whole kitchen sink, with noise! |
+| [Camera Night Vision](demoscene/camera_vision/) | Live camera feed through a Pascal night-vision pipeline: phosphor palettes, grain, bloom and a viewfinder HUD. Runs on the stock `pascaldom` runtime, camera included. |
 
 ## Blog Posts
 
