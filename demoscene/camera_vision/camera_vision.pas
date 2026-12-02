@@ -48,7 +48,6 @@ var
 
   stageH: Integer;
   rootH: Integer;
-  canvasH: Integer;
   deckH: Integer;
   badgeH: Integer;
 
@@ -374,7 +373,7 @@ begin
   web.SetClassName(badgeH, 'cv-badge');
   web.AppendChild(headH, badgeH);
 
-  canvasH := web.MakeCanvas(rootH, WIDTH, HEIGHT);
+  web.MakeCanvas(rootH, WIDTH, HEIGHT);
 
   deckH := web.CreateElement('div');
   web.SetClassName(deckH, 'cv-deck');
