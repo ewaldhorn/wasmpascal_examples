@@ -26,7 +26,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_COMPILER = resolve(HERE, '..', 'docs', 'wasmpascal.wasm');
 
 // Units the compiler provides itself; they are not files on disk, so skip them
-const BUILTIN_UNITS = new Set(['crt', 'web', 'math', 'strings', 'sysutils', 'system', 'dos']);
+const BUILTIN_UNITS = new Set(['crt', 'web', 'webgl', 'glmath', 'classes', 'json', 'wasm4', 'math', 'strings', 'sysutils', 'system', 'dos']);
 
 const decoder = new TextDecoder('utf-8');
 const encoder = new TextEncoder();

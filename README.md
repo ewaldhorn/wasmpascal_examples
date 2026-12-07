@@ -49,7 +49,7 @@ I want to make the examples in WasmPascal more accessible, and I also don't want
 
 | Folder | Contents |
 |---|---|
-| [`examples/`](examples/) | 51 standalone Pascal programs, demos, and games showcasing language syntax, standard units (`Crt`, math, strings), memory management, and HTML5 Canvas graphics. |
+| [`examples/`](examples/) | 58 standalone Pascal programs, demos, and games showcasing language syntax, standard units (`Crt`, math, strings), memory management, and HTML5 Canvas graphics. |
 | [`games/`](games/) | Complete multi-file games — full Pascal source trees, hand-written browser host pages, and compiled `.wasm` binaries ready to serve. |
 | [`tools/`](tools/) | Offline CLI front ends for the compiler: `wpcompile.mjs` (Pascal source to `.wasm`) and `wprun.mjs` (run a console program in a terminal). Node only, no dependencies. |
 | [`documentation/reference/`](documentation/reference/) | 14 quick-reference guides covering types, control flow, host ABIs, directives, and compiler builtins. |
@@ -173,13 +173,19 @@ Quick-reference and tutorial docs ported from the WasmPascal web IDE help (`?`) 
 
 ## Examples
 
-Looking for something specific? Here are all 51 examples organized by focus area:
+Looking for something specific? Here are all 58 examples organized by focus area:
 
 ### 🖼️ WebGL Examples
 
 | Example | Description |
 |---|---|
 | [triangle](examples/webgl/triangle) | Basic WebGL example that renders a simple coloured triangle, the WebGL classic, using WasmPascal. |
+| [webgl_3d](examples/webgl_3d/) | Instanced 3D cubes with perspective camera, directional lighting, depth buffer, mipmapped SVG texture, and `GLMATH` transforms. |
+| [webgl_basic](examples/webgl_basic/) | Minimal WebGL2 rotating RGB triangle using `uses WEB, WEBGL` and batched `TGLCmdBuf.Flush` rendering. |
+| [webgl_cards](examples/webgl_cards/) | Batched SDF UI cards with directional drop shadows, Canvas2D glyph atlas, and per instance scroll viewport clipping. |
+| [webgl_demo](examples/webgl_demo/) | Instanced SDF rounded quad shower with 256 animated, rotating, HSL colored quads in one `DrawElementsInstanced` call. |
+| [webgl_mouselook](examples/webgl_mouselook/) | First person 3D mouse look scene using `uses WEB, WEBGL, GLMATH` with pointer lock and interactive camera controls. |
+| [webgl_stencil](examples/webgl_stencil/) | WebGL2 stencil operations (`REPLACE`, `INCR_WRAP`, `DECR_WRAP`, `NOTEQUAL`) via `TGLCmdBuf`. |
 
 ### 🕹️ Arcade Games & Interactive Demos
 
@@ -203,6 +209,7 @@ Looking for something specific? Here are all 51 examples organized by focus area
 | [basic_canvas](examples/basic_canvas/) | Draws 2D graphics primitives (circles, lines, animated scanlines) directly on an HTML Canvas without JavaScript glue code. |
 | [classic_dots](examples/classic_dots/) | A DOS-era screensaver updated for the web, using WasmPascal's Canvas extensions to animate graphics from Pascal. |
 | [colors](examples/colors/) | Renders color gradients on the HTML5 canvas while printing colored text via `TextColor`/`TextBackground` — dual console plus canvas output. |
+| [drums](examples/drums/) | Retro 6 track, 16 step drum machine sequencer on a 512x320 canvas with `uses WEB` and synthesized Web Audio percussion. |
 | [growable](examples/growable/) | Swap-remove particle pool where mouse-held spawns drift upward and fade, with constant-time removal and no heap churn. |
 | [musicbox](examples/musicbox/) | A music player whose visualiser is built entirely from DOM elements — no canvas, no pixel buffer — with four tunes synthesised live through the Web Audio API. |
 | [paint](examples/paint/) | A paint program whose whole interface is built from the DOM in Pascal: toolbar, colour swatches, undo, and a retained RGBA framebuffer for the canvas. |
